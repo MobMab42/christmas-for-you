@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas For You ❤️</title>
+
+    <style>
+        /* Christmas Tree */
+
+        .christmas-tree {
+            position: relative;
+            width: 240px;
+            height: 300px;
+            margin: 10px auto;
+        }
+
+        .tree-star {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 45px;
+            color: #ffe66d;
+            z-index: 5;
+            animation: starGlow 1.5s infinite alternate;
+        }
+
+        @keyframes starGlow {
+            from {
+                text-shadow: 0 0 10px gold;
+            }
+
+            to {
+                text-shadow: 0 0 30px gold, 0 0 60px yellow;
+            }
+        }
+
+        .tree-top,
+        .tree-middle,
+        .tree-bottom {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #0b8f55;
+            line-height: 1;
+            text-shadow: 0 0 20px #00ff99;
+        }
+
+        .tree-top {
+            top: 35px;
+            font-size: 110px;
+            z-index: 3;
+        }
+
+        .tree-middle {
+            top: 85px;
+            font-size: 160px;
+            z-index: 2;
+        }
+
+        .tree-bottom {
+            top: 145px;
+            font-size: 210px;
+            z-index: 1;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 55px;
+            background: #754326;
+            border-radius: 5px;
+        }
+
+        .tree-lights {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .light {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #ff4d88;
+            box-shadow: 0 0 15px currentColor;
+            animation: blink 1s infinite alternate;
+        }
+
+        .light1 {
+            top: 90px;
+            left: 110px;
+            color: red;
+        }
+
+        .light2 {
+            top: 135px;
+            left: 85px;
+            color: yellow;
+            animation-delay: .3s;
+        }
+
+        .light3 {
+            top: 150px;
+            left: 145px;
+            color: cyan;
+            animation-delay: .6s;
+        }
+
+        .light4 {
+            top: 205px;
+            left: 60px;
+            color: pink;
+            animation-delay: .2s;
+        }
+
+        .light5 {
+            top: 215px;
+            left: 170px;
+            color: gold;
+            animation-delay: .8s;
+        }
+
+        .light6 {
+            top: 245px;
+            left: 115px;
+            color: white;
+            animation-delay: .5s;
+        }
+
+        @keyframes blink {
+            from {
+                opacity: .3;
+                transform: scale(.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+        .gift-icon {
+            font-size: 55px;
+            margin-top: 5px;
+            animation: giftFloat 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes giftFloat {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+        /* Mobile Responsive */
+
+        @media (max-width: 480px) {
+
+            h1 {
+                font-size: 26px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .christmas-tree {
+                transform: scale(.8);
+                margin: -15px auto;
+            }
+
+            .gift-icon {
+                font-size: 45px;
+            }
+
+            button {
+                font-size: 16px;
+                padding: 12px 25px;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: linear-gradient( 180deg, #020817 0%, #0b1d3a 55%, #183b5c 100% );
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ffd6e5;
+            font-size: 36px;
+            text-shadow: 0 0 20px #ff4d88;
+        }
+
+        p {
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin-top: 20px;
+            background: #e83e75;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff4d88;
+        }
+
+            button:hover {
+                background: #ff6090;
+            }
+
+        .snowflake {
+            position: fixed;
+            top: -20px;
+            color: white;
+            pointer-events: none;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            from {
+                transform: translateY(-20px);
+            }
+
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px;
+            margin: auto;
+        }
+
+        /* Romantic Christmas Message */
+
+        .romantic-message {
+            display: none;
+            margin: 25px auto;
+            padding: 25px 20px;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 182, 193, 0.5);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 77, 136, 0.3);
+            backdrop-filter: blur(10px);
+            animation: messageAppear 1.5s ease forwards;
+        }
+
+            .romantic-message h2 {
+                color: #ffd6e5;
+                text-shadow: 0 0 15px #ff4d88;
+            }
+
+            .romantic-message p {
+                font-size: 17px;
+                line-height: 1.9;
+            }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Floating Hearts Animation */
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 10;
+            animation: heartFloat linear forwards;
+        }
+
+        @keyframes heartFloat {
+
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            85% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Interactive Gift Box */
+
+        .gift-container {
+            position: relative;
+            width: 120px;
+            height: 115px;
+            margin: 15px auto;
+            animation: giftFloat 2s ease-in-out infinite alternate;
+        }
+
+        .gift-box {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 100px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff477e, #c9184a);
+            border-radius: 5px;
+            box-shadow: 0 0 25px rgba(255, 77, 136, 0.6);
+        }
+
+        .gift-ribbon {
+            position: absolute;
+            left: 40px;
+            width: 20px;
+            height: 100%;
+            background: #ffd700;
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 120px;
+            height: 25px;
+            background: #ff7096;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(255, 77, 136, 0.5);
+            z-index: 2;
+            transition: transform 1.2s ease;
+        }
+
+            .gift-lid::after {
+                content: "";
+                position: absolute;
+                left: 50px;
+                width: 20px;
+                height: 100%;
+                background: #ffd700;
+            }
+
+        /* Gift Opening Animation */
+
+        .gift-container.open .gift-lid {
+            transform: translateY(-65px) rotate(-20deg);
+        }
+
+        .gift-container.open {
+            animation: none;
+        }
+
+        /* Christmas Gift Sparkles */
+
+        .gift-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 20;
+            color: #ffd700;
+            font-size: 20px;
+            animation: sparkleBurst 1.5s ease-out forwards;
+        }
+
+        @keyframes sparkleBurst {
+
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate( calc(var(--x) * 0.6), calc(var(--y) * 0.6) ) scale(1.4);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate( var(--x), var(--y) ) scale(0.2);
+            }
+        }
+
+
+        /* Our Memories - added without changing existing animations */
+        .memory-section{display:none;width:100%;max-width:920px;margin:42px auto 30px;padding:28px 18px;border:1px solid rgba(255,214,229,.28);border-radius:26px;background:rgba(4,16,35,.72);box-shadow:0 0 35px rgba(255,77,136,.18);backdrop-filter:blur(12px);text-align:center;animation:messageAppear 1.2s ease forwards}
+        .memory-section h2{color:#ffd6e5;font-size:30px;text-shadow:0 0 16px #ff4d88;margin:8px 0}
+        .memory-intro{color:#f8dce8;font-size:16px;margin:8px auto 28px}
+        .memory-chapter{margin:34px auto;text-align:left}
+        .memory-chapter h3{color:#ffe0eb;font-size:21px;margin:0 0 6px}
+        .memory-chapter>p{color:#d8e5f5;font-size:14px;margin:0 0 16px}
+        .polaroid-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+        .polaroid{background:#fffaf4;color:#344054;padding:9px 9px 13px;border-radius:4px;box-shadow:0 7px 18px rgba(0,0,0,.28);transform:rotate(var(--tilt,0deg));transition:transform .25s ease,box-shadow .25s ease}
+        .polaroid:hover{transform:rotate(0deg) translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,.35)}
+        .polaroid img{display:block;width:100%;height:190px;object-fit:cover;cursor:zoom-in;background:#e8e8e8}
+        .polaroid span{display:block;padding-top:9px;font-family:Georgia,serif;font-size:13px;color:#5d5260}
+        .memory-timeline{border-left:2px solid rgba(255,182,193,.55);margin:20px 0 0 8px;padding-left:20px}
+        .timeline-note{position:relative;margin:0 0 20px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);color:#f9eaf0;font-size:15px;line-height:1.7}
+        .timeline-note:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#ff91b5;left:-27px;top:19px;box-shadow:0 0 12px #ff4d88}
+        .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+        .gallery-photo{display:block;padding:0;margin:0;border:2px solid rgba(255,255,255,.35);border-radius:12px;overflow:hidden;background:#15243c;cursor:zoom-in;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+        .gallery-photo img{display:block;width:100%;height:180px;object-fit:cover;transition:transform .3s ease}
+        .gallery-photo:hover img{transform:scale(1.06)}
+        .memory-video{width:100%;max-width:680px;border-radius:18px;border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 28px rgba(0,0,0,.35);background:#000}
+        .memory-video-wrap{text-align:center}
+        .memory-letter{margin:28px auto 8px;max-width:680px;padding:22px;border-radius:18px;background:rgba(255,214,229,.1);border:1px solid rgba(255,214,229,.35);color:#ffeaf1;line-height:1.9}
+        .memory-letter h3{color:#ffd6e5;margin-top:0}
+        .memory-hint{color:#c6d5e8;font-size:12px;text-align:center}
+        .memory-modal{display:none;position:fixed;inset:0;z-index:1000;padding:24px;background:rgba(0,0,0,.9);align-items:center;justify-content:center}
+        .memory-modal.open{display:flex}
+        .memory-modal img{max-width:min(92vw,1000px);max-height:86vh;object-fit:contain;border-radius:10px;box-shadow:0 0 35px rgba(255,255,255,.15)}
+        .memory-modal-close{position:absolute;top:14px;right:18px;margin:0;padding:8px 14px;font-size:22px;line-height:1}
+        @media(max-width:600px){.memory-section{padding:22px 12px;margin-top:30px}.memory-section h2{font-size:25px}.polaroid img{height:155px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-photo img{height:150px}.memory-chapter h3{font-size:19px}}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎄 Merry Christmas ❤️</h1>
+
+        <p>
+            A Little Christmas Surprise
+            Just For You ✨
+        </p>
+
+        <div class="christmas-tree">
+            <div class="tree-star">★</div>
+
+            <div class="tree-top">▲</div>
+            <div class="tree-middle">▲</div>
+            <div class="tree-bottom">▲</div>
+
+            <div class="tree-lights">
+                <span class="light light1"></span>
+                <span class="light light2"></span>
+                <span class="light light3"></span>
+                <span class="light light4"></span>
+                <span class="light light5"></span>
+                <span class="light light6"></span>
+            </div>
+
+            <div class="tree-trunk"></div>
+        </div>
+
+        <!-- Interactive Christmas Gift -->
+
+        <div class="gift-container" id="giftContainer">
+
+            <div class="gift-lid"></div>
+
+            <div class="gift-box">
+                <div class="gift-ribbon"></div>
+            </div>
+
+        </div>
+
+        <button onclick="openGift()">
+            Open Your Gift ❤️
+        </button>
+
+        <!-- Romantic Christmas Message -->
+
+        <div id="romanticMessage" class="romantic-message">
+
+            <h2>💌 Merry Christmas ❤️</h2>
+
+            <p>
+                คริสต์มาสปีนี้... 🎄
+                <br><br>
+                ฉันไม่ได้ขอของขวัญอะไรจากซานต้า
+                <br><br>
+                เพราะของขวัญที่ดีที่สุด
+                <br>
+                คือการได้รู้จักเธอ
+                <br><br>
+                ไม่ว่าวันข้างหน้าจะเป็นอย่างไร
+                <br>
+                ฉันก็อยากเห็นเธอยิ้มได้ในทุก ๆ วัน
+                <br><br>
+                ❤️ You are my favorite Christmas gift. ❤️
+            </p>
+
+        </div>
+
+
+        <!-- Our Memories: shown after the gift is opened -->
+        <section id="memorySection" class="memory-section">
+            <h2>❤️ Our Memories ❤️</h2>
+            <p class="memory-intro">บางช่วงเวลาอาจผ่านไปแล้ว แต่ความรู้สึกดี ๆ ยังเก็บไว้ตรงนี้เสมอ</p>
+            <section class="memory-chapter">
+                <h3>📖 Our Story</h3>
+                <p>เรื่องราวเล็ก ๆ ที่ค่อย ๆ รวมกันเป็นความทรงจำที่มีความหมาย</p>
+                <div class="memory-timeline">
+                    <div class="timeline-note"><strong>บทที่ 1 · ก่อนจะถึงวันนี้</strong><br>ภาพเก่า ๆ และเรื่องราวของแต่ละคน ก่อนที่ความทรงจำเหล่านี้จะมารวมอยู่ในที่เดียวกัน</div>
+                    <div class="timeline-note"><strong>บทที่ 2 · ความสุขในเรื่องเล็ก ๆ</strong><br>รอยยิ้ม มื้ออาหาร และโมเมนต์น่ารัก ๆ ที่ทำให้วันธรรมดาพิเศษขึ้น</div>
+                    <div class="timeline-note"><strong>บทที่ 3 · วันเวลาที่ได้ใช้ร่วมกัน</strong><br>ภาพระหว่างออกไปข้างนอกและช่วงเวลาที่อยากเก็บเอาไว้ดูอีกครั้ง</div>
+                    <div class="timeline-note"><strong>บทที่ 4 · เรื่องราวที่ยังอยากจดจำ</strong><br>ภาพการเดินทาง วิวระหว่างทาง และความทรงจำที่มีเราอยู่ในนั้น</div>
+                </div>
+            </section>
+            <section class="memory-chapter"><h3>🌱 บทที่ 1 · ก่อนจะถึงวันนี้</h3><p>ภาพเก่า ๆ และช่วงเวลาที่เป็นจุดเริ่มต้นของเรื่องราว</p><div class="polaroid-row"><div class="polaroid" style="--tilt:-2deg"><img src="images/memory-24.jpg" alt="ความทรงจำภาพที่ 24" loading="lazy" onclick="openMemoryImage(this.src)"><span>ภาพเก่า ๆ ที่ยังมีความหมาย</span></div><div class="polaroid" style="--tilt:1deg"><img src="images/memory-18.jpg" alt="ความทรงจำภาพที่ 18" loading="lazy" onclick="openMemoryImage(this.src)"><span>อีกมุมหนึ่งของวันธรรมดา</span></div><div class="polaroid" style="--tilt:-1deg"><img src="images/memory-21.jpg" alt="ความทรงจำภาพที่ 21" loading="lazy" onclick="openMemoryImage(this.src)"><span>รอยยิ้มที่อยากเก็บไว้</span></div><div class="polaroid" style="--tilt:2deg"><img src="images/memory-22.jpg" alt="ความทรงจำภาพที่ 22" loading="lazy" onclick="openMemoryImage(this.src)"><span>ตัวตนในอีกวันหนึ่ง</span></div><div class="polaroid" style="--tilt:-2deg"><img src="images/memory-06.jpg" alt="ความทรงจำภาพที่ 6" loading="lazy" onclick="openMemoryImage(this.src)"><span>ช่วงเวลาที่เป็นเรา</span></div></div></section>
+            <section class="memory-chapter"><h3>☁️ บทที่ 2 · ความสุขในเรื่องเล็ก ๆ</h3><p>บางครั้งความสุขก็ซ่อนอยู่ในรายละเอียดธรรมดา ๆ</p><div class="polaroid-row"><div class="polaroid" style="--tilt:-1deg"><img src="images/memory-03.jpg" alt="ความทรงจำภาพที่ 3" loading="lazy" onclick="openMemoryImage(this.src)"><span>สมาชิกตัวจิ๋ว</span></div><div class="polaroid" style="--tilt:2deg"><img src="images/memory-08.jpg" alt="ความทรงจำภาพที่ 8" loading="lazy" onclick="openMemoryImage(this.src)"><span>ความน่ารักที่ทำให้ยิ้ม</span></div><div class="polaroid" style="--tilt:-1deg"><img src="images/memory-10.jpg" alt="ความทรงจำภาพที่ 10" loading="lazy" onclick="openMemoryImage(this.src)"><span>โมเมนต์เล็ก ๆ</span></div><div class="polaroid" style="--tilt:1deg"><img src="images/memory-01.jpg" alt="ความทรงจำภาพที่ 1" loading="lazy" onclick="openMemoryImage(this.src)"><span>วันธรรมดาที่อบอุ่น</span></div><div class="polaroid" style="--tilt:-2deg"><img src="images/memory-02.jpg" alt="ความทรงจำภาพที่ 2" loading="lazy" onclick="openMemoryImage(this.src)"><span>มื้ออร่อยที่นึกถึง</span></div><div class="polaroid" style="--tilt:2deg"><img src="images/memory-14.jpg" alt="ความทรงจำภาพที่ 14" loading="lazy" onclick="openMemoryImage(this.src)"><span>ภาพระหว่างวัน</span></div></div></section>
+            <section class="memory-chapter"><h3>💗 บทที่ 3 · วันเวลาที่ได้ใช้ร่วมกัน</h3><p>รวมภาพรอยยิ้มและโมเมนต์ที่อยากเก็บไว้</p><div class="polaroid-row"><div class="polaroid" style="--tilt:-2deg"><img src="images/memory-04.jpg" alt="ความทรงจำภาพที่ 4" loading="lazy" onclick="openMemoryImage(this.src)"><span>รอยยิ้มระหว่างออกไปข้างนอก</span></div><div class="polaroid" style="--tilt:1deg"><img src="images/memory-05.jpg" alt="ความทรงจำภาพที่ 5" loading="lazy" onclick="openMemoryImage(this.src)"><span>ความสุขเล็ก ๆ</span></div><div class="polaroid" style="--tilt:-1deg"><img src="images/memory-07.jpg" alt="ความทรงจำภาพที่ 7" loading="lazy" onclick="openMemoryImage(this.src)"><span>ช่วงเวลาดี ๆ</span></div><div class="polaroid" style="--tilt:2deg"><img src="images/memory-09.jpg" alt="ความทรงจำภาพที่ 9" loading="lazy" onclick="openMemoryImage(this.src)"><span>อีกหนึ่งความทรงจำ</span></div><div class="polaroid" style="--tilt:-2deg"><img src="images/memory-25.jpg" alt="ความทรงจำภาพที่ 25" loading="lazy" onclick="openMemoryImage(this.src)"><span>วันที่มีรอยยิ้ม</span></div><div class="polaroid" style="--tilt:1deg"><img src="images/memory-20.jpg" alt="ความทรงจำภาพที่ 20" loading="lazy" onclick="openMemoryImage(this.src)"><span>โมเมนต์น่ารัก ๆ</span></div><div class="polaroid" style="--tilt:-1deg"><img src="images/memory-26.jpg" alt="ความทรงจำภาพที่ 26" loading="lazy" onclick="openMemoryImage(this.src)"><span>ความทรงจำกับเจ้าตัวเล็ก</span></div><div class="polaroid" style="--tilt:2deg"><img src="images/memory-28.jpg" alt="ความทรงจำภาพที่ 28" loading="lazy" onclick="openMemoryImage(this.src)"><span>ภาพที่ชอบ</span></div><div class="polaroid" style="--tilt:-2deg"><img src="images/memory-19.jpg" alt="ความทรงจำภาพที่ 19" loading="lazy" onclick="openMemoryImage(this.src)"><span>ช่วงเวลาที่อยากย้อนดู</span></div></div></section>
+            <section class="memory-chapter"><h3>🌲 บทที่ 4 · เรื่องราวที่ยังอยากจดจำ</h3><p>ภาพระหว่างทางและช่วงเวลาที่ทำให้ความทรงจำนี้พิเศษ</p><div class="polaroid-row"><div class="polaroid" style="--tilt:-2deg"><img src="images/memory-11.jpg" alt="ความทรงจำภาพที่ 11" loading="lazy" onclick="openMemoryImage(this.src)"><span>ภาพหนึ่งของเราสองคน</span></div><div class="polaroid" style="--tilt:1deg"><img src="images/memory-12.jpg" alt="ความทรงจำภาพที่ 12" loading="lazy" onclick="openMemoryImage(this.src)"><span>เดินไปด้วยกัน</span></div><div class="polaroid" style="--tilt:-1deg"><img src="images/memory-15.jpg" alt="ความทรงจำภาพที่ 15" loading="lazy" onclick="openMemoryImage(this.src)"><span>ความทรงจำระหว่างทาง</span></div><div class="polaroid" style="--tilt:2deg"><img src="images/memory-16.jpg" alt="ความทรงจำภาพที่ 16" loading="lazy" onclick="openMemoryImage(this.src)"><span>รอยยิ้มในวันนั้น</span></div><div class="polaroid" style="--tilt:-2deg"><img src="images/memory-17.jpg" alt="ความทรงจำภาพที่ 17" loading="lazy" onclick="openMemoryImage(this.src)"><span>อีกภาพที่อยากเก็บไว้</span></div><div class="polaroid" style="--tilt:1deg"><img src="images/memory-23.jpg" alt="ความทรงจำภาพที่ 23" loading="lazy" onclick="openMemoryImage(this.src)"><span>วิวและช่วงเวลาที่ดี</span></div><div class="polaroid" style="--tilt:-1deg"><img src="images/memory-13.jpg" alt="ความทรงจำภาพที่ 13" loading="lazy" onclick="openMemoryImage(this.src)"><span>ภาพในอีกบรรยากาศ</span></div><div class="polaroid" style="--tilt:2deg"><img src="images/memory-27.jpg" alt="ความทรงจำภาพที่ 27" loading="lazy" onclick="openMemoryImage(this.src)"><span>เก็บไว้เป็นความทรงจำ</span></div></div></section>
+            <section class="memory-chapter">
+                <h3>🎬 A Little Video Memory</h3>
+                <p>เก็บช่วงเวลานี้ไว้ แล้วกดเล่นเพื่อย้อนกลับไปดูอีกครั้ง</p>
+                <div class="memory-video-wrap"><video class="memory-video" controls playsinline preload="metadata"><source src="videos/our-memory.mp4" type="video/mp4">เบราว์เซอร์นี้ไม่รองรับการเล่นวิดีโอ</video></div>
+            </section>
+            <section class="memory-chapter">
+                <h3>🖼️ Photo Gallery</h3>
+                <p>ทั้ง 28 ภาพอยู่ตรงนี้ แตะที่รูปเพื่อดูภาพขนาดใหญ่</p>
+                <div class="gallery-grid"><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 1" onclick="openMemoryImage('images/memory-01.jpg')"><img src="images/memory-01.jpg" alt="ความทรงจำภาพที่ 1" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 2" onclick="openMemoryImage('images/memory-02.jpg')"><img src="images/memory-02.jpg" alt="ความทรงจำภาพที่ 2" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 3" onclick="openMemoryImage('images/memory-03.jpg')"><img src="images/memory-03.jpg" alt="ความทรงจำภาพที่ 3" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 4" onclick="openMemoryImage('images/memory-04.jpg')"><img src="images/memory-04.jpg" alt="ความทรงจำภาพที่ 4" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 5" onclick="openMemoryImage('images/memory-05.jpg')"><img src="images/memory-05.jpg" alt="ความทรงจำภาพที่ 5" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 6" onclick="openMemoryImage('images/memory-06.jpg')"><img src="images/memory-06.jpg" alt="ความทรงจำภาพที่ 6" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 7" onclick="openMemoryImage('images/memory-07.jpg')"><img src="images/memory-07.jpg" alt="ความทรงจำภาพที่ 7" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 8" onclick="openMemoryImage('images/memory-08.jpg')"><img src="images/memory-08.jpg" alt="ความทรงจำภาพที่ 8" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 9" onclick="openMemoryImage('images/memory-09.jpg')"><img src="images/memory-09.jpg" alt="ความทรงจำภาพที่ 9" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 10" onclick="openMemoryImage('images/memory-10.jpg')"><img src="images/memory-10.jpg" alt="ความทรงจำภาพที่ 10" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 11" onclick="openMemoryImage('images/memory-11.jpg')"><img src="images/memory-11.jpg" alt="ความทรงจำภาพที่ 11" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 12" onclick="openMemoryImage('images/memory-12.jpg')"><img src="images/memory-12.jpg" alt="ความทรงจำภาพที่ 12" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 13" onclick="openMemoryImage('images/memory-13.jpg')"><img src="images/memory-13.jpg" alt="ความทรงจำภาพที่ 13" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 14" onclick="openMemoryImage('images/memory-14.jpg')"><img src="images/memory-14.jpg" alt="ความทรงจำภาพที่ 14" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 15" onclick="openMemoryImage('images/memory-15.jpg')"><img src="images/memory-15.jpg" alt="ความทรงจำภาพที่ 15" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 16" onclick="openMemoryImage('images/memory-16.jpg')"><img src="images/memory-16.jpg" alt="ความทรงจำภาพที่ 16" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 17" onclick="openMemoryImage('images/memory-17.jpg')"><img src="images/memory-17.jpg" alt="ความทรงจำภาพที่ 17" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 18" onclick="openMemoryImage('images/memory-18.jpg')"><img src="images/memory-18.jpg" alt="ความทรงจำภาพที่ 18" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 19" onclick="openMemoryImage('images/memory-19.jpg')"><img src="images/memory-19.jpg" alt="ความทรงจำภาพที่ 19" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 20" onclick="openMemoryImage('images/memory-20.jpg')"><img src="images/memory-20.jpg" alt="ความทรงจำภาพที่ 20" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 21" onclick="openMemoryImage('images/memory-21.jpg')"><img src="images/memory-21.jpg" alt="ความทรงจำภาพที่ 21" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 22" onclick="openMemoryImage('images/memory-22.jpg')"><img src="images/memory-22.jpg" alt="ความทรงจำภาพที่ 22" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 23" onclick="openMemoryImage('images/memory-23.jpg')"><img src="images/memory-23.jpg" alt="ความทรงจำภาพที่ 23" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 24" onclick="openMemoryImage('images/memory-24.jpg')"><img src="images/memory-24.jpg" alt="ความทรงจำภาพที่ 24" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 25" onclick="openMemoryImage('images/memory-25.jpg')"><img src="images/memory-25.jpg" alt="ความทรงจำภาพที่ 25" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 26" onclick="openMemoryImage('images/memory-26.jpg')"><img src="images/memory-26.jpg" alt="ความทรงจำภาพที่ 26" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 27" onclick="openMemoryImage('images/memory-27.jpg')"><img src="images/memory-27.jpg" alt="ความทรงจำภาพที่ 27" loading="lazy"></button><button class="gallery-photo" type="button" aria-label="เปิดภาพความทรงจำ 28" onclick="openMemoryImage('images/memory-28.jpg')"><img src="images/memory-28.jpg" alt="ความทรงจำภาพที่ 28" loading="lazy"></button></div>
+            </section>
+            <div class="memory-letter">
+                <h3>💌 A Little Letter</h3>
+                <p>ขอบคุณสำหรับทุกช่วงเวลาที่ผ่านมา<br>ไม่ว่าจะเป็นวันธรรมดา วันที่มีรอยยิ้ม หรือวันที่มีเรื่องราวให้จดจำ<br>ทุกภาพมีความหมายในแบบของมันเอง<br><br>ขอให้เรายังมีเรื่องราวดี ๆ ให้เก็บไว้ด้วยกันอีกเยอะ ๆ<br><strong>❤️ Merry Christmas & Thank You for Being Part of My Story. ❤️</strong></p>
+            </div>
+            <p class="memory-hint">Made with love, just for you. ❤️</p>
+        </section>
+        <div id="memoryModal" class="memory-modal" role="dialog" aria-modal="true" aria-label="ภาพความทรงจำ" onclick="closeMemoryImage()">
+            <button class="memory-modal-close" type="button" aria-label="ปิดภาพ" onclick="closeMemoryImage()">×</button>
+            <img id="memoryModalImage" src="" alt="ภาพความทรงจำขนาดใหญ่" onclick="event.stopPropagation()">
+        </div>
+
+    </div>
+
+        <script>
+
+            function openGift() {
+
+                // Open gift box
+                const gift = document.getElementById("giftContainer");
+
+                gift.classList.add("open");
+
+                createGiftSparkles();
+
+                // Show romantic message
+                const message = document.getElementById("romanticMessage");
+
+                message.style.display = "block";
+                revealMemories();
+
+                message.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                // Create floating hearts
+                for (let i = 0; i < 30; i++) {
+
+                    setTimeout(() => {
+                        createHeart();
+                    }, i * 150);
+
+                }
+
+            }
+
+            // Floating Hearts Animation
+
+            function createHeart() {
+
+                const heart = document.createElement("div");
+
+                heart.className = "floating-heart";
+
+                const hearts = ["❤️", "💖", "💕", "💗"];
+
+                heart.innerHTML =
+                    hearts[Math.floor(Math.random() * hearts.length)];
+
+                // Random horizontal position
+                heart.style.left = Math.random() * 100 + "vw";
+
+                // Random heart size
+                heart.style.fontSize =
+                    (Math.random() * 20 + 15) + "px";
+
+                // Random floating speed
+                const duration = Math.random() * 3 + 4;
+
+                heart.style.animationDuration = duration + "s";
+
+                document.body.appendChild(heart);
+
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+
+            }
+
+            // Christmas Gift Sparkle Animation
+
+            function createGiftSparkles() {
+
+                const gift = document.getElementById("giftContainer");
+
+                const rect = gift.getBoundingClientRect();
+
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                for (let i = 0; i < 40; i++) {
+
+                    const sparkle = document.createElement("div");
+
+                    sparkle.className = "gift-sparkle";
+
+                    const symbols = ["✨", "⭐", "✦", "💫"];
+
+                    sparkle.textContent =
+                        symbols[Math.floor(Math.random() * symbols.length)];
+
+                    sparkle.style.left = centerX + "px";
+                    sparkle.style.top = centerY + "px";
+
+                    // Random direction
+                    const angle = Math.random() * Math.PI * 2;
+
+                    // Random distance
+                    const distance = Math.random() * 150 + 50;
+
+                    const x = Math.cos(angle) * distance;
+                    const y = Math.sin(angle) * distance;
+
+                    sparkle.style.setProperty("--x", x + "px");
+                    sparkle.style.setProperty("--y", y + "px");
+
+                    sparkle.style.fontSize =
+                        (Math.random() * 15 + 10) + "px";
+
+                    document.body.appendChild(sparkle);
+
+                    // Remove sparkle after animation
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 1500);
+
+                }
+
+            }
+
+            // Create Snow Animation
+
+            function createSnowflake() {
+
+                const snowflake = document.createElement("div");
+
+                snowflake.className = "snowflake";
+                snowflake.innerHTML = "❄";
+
+                // Random horizontal position
+                snowflake.style.left = Math.random() * 100 + "vw";
+
+                // Random size
+                snowflake.style.fontSize =
+                    (Math.random() * 15 + 8) + "px";
+
+                // Random falling speed
+                snowflake.style.animationDuration =
+                    (Math.random() * 5 + 5) + "s";
+
+                // Random opacity
+                snowflake.style.opacity =
+                    Math.random() * 0.7 + 0.3;
+
+                document.body.appendChild(snowflake);
+
+                // Remove snowflake after animation
+                setTimeout(() => {
+                    snowflake.remove();
+                }, 11000);
+
+            }
+
+            // Generate snowflakes continuously
+            setInterval(createSnowflake, 150);
+
+
+            // Our Memories interactions
+            function revealMemories() {
+                const section = document.getElementById("memorySection");
+                if (section) section.style.display = "block";
+            }
+            function openMemoryImage(src) {
+                const modal = document.getElementById("memoryModal");
+                const image = document.getElementById("memoryModalImage");
+                image.src = src;
+                modal.classList.add("open");
+                document.body.style.overflow = "hidden";
+            }
+            function closeMemoryImage() {
+                const modal = document.getElementById("memoryModal");
+                const image = document.getElementById("memoryModalImage");
+                modal.classList.remove("open");
+                image.src = "";
+                document.body.style.overflow = "";
+            }
+            document.addEventListener("keydown", function(event) {
+                if (event.key === "Escape") closeMemoryImage();
+            });
+
+        </script>
+
+</body>
+</html>
